@@ -308,6 +308,10 @@
   "@helpTerms": {
     "description": "Help drawer item for Terms of Service"
   },
+  "helpRecentChanges": "Recent Changes",
+  "@helpRecentChanges": {
+    "description": "Help drawer and menu item for Recent Changes page"
+  },
   "helpOverview": "Overview",
   "@helpOverview": {
     "description": "Help drawer item for Overview page"

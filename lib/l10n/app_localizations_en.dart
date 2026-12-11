@@ -234,6 +234,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTerms => 'Terms of Service';
 
   @override
+  String get helpRecentChanges => 'Recent Changes';
+
+  @override
   String get helpOverview => 'Overview';
 
   @override
@@ -520,6 +523,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get helpTerms => 'Terms of Service';
+
+  @override
+  String get helpRecentChanges => 'Recent Changes';
 
   @override
   String get helpOverview => 'Overview';

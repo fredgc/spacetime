@@ -378,7 +378,7 @@ class MySlider with ChangeNotifier {
     var x = valueToPixel(value);
 
     // Compute where the text will go, but paint it last.
-    final style = TextStyle(color: textColor);
+    final style = TextStyle(color: textColor, fontFamily: 'Roboto');
     var span = TextSpan(text: zzz(value), style: style);
     var painter = TextPainter(
       text: span,

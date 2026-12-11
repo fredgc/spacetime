@@ -232,6 +232,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get helpTerms => '利用規約';
 
   @override
+  String get helpRecentChanges => '最近の変更点';
+
+  @override
   String get helpOverview => '概要';
 
   @override

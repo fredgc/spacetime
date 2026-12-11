@@ -234,6 +234,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get helpTerms => 'Termos de Serviço';
 
   @override
+  String get helpRecentChanges => 'Alterações Recentes';
+
+  @override
   String get helpOverview => 'Visão Geral';
 
   @override

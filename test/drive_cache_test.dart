@@ -3,6 +3,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:googleapis_auth/googleapis_auth.dart' as auth;
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:spacetime/drive.dart';
@@ -617,4 +619,128 @@ void main() {
       },
     );
   });
+
+  group('Granular Drive OAuth Scopes', () {
+    test('fetchGrantedScopes parses tokeninfo scopes', () async {
+      final access = MyDriveAccess();
+      final client = MockClient((request) async {
+        expect(request.url.path, equals('/oauth2/v3/tokeninfo'));
+        expect(request.url.queryParameters['access_token'], equals('tok123'));
+        return http.Response(
+          '{"scope": "openid https://www.googleapis.com/auth/drive.file"}',
+          200,
+        );
+      });
+
+      final scopes = await access.fetchGrantedScopes('tok123', client: client);
+      expect(scopes, isNotNull);
+      expect(scopes, contains(MyDriveAccess.driveFileScope));
+      expect(scopes, isNot(contains(MyDriveAccess.driveInstallScope)));
+
+      access.grantedScopes = scopes;
+      expect(access.hasDriveFileScope, isTrue);
+      expect(access.hasDriveInstallScope, isFalse);
+      expect(access.isMissingDriveInstallScope, isTrue);
+    });
+
+    test('fetchGrantedScopes returns null on HTTP error', () async {
+      final access = MyDriveAccess();
+      final client = MockClient((_) async => http.Response('error', 400));
+      final scopes = await access.fetchGrantedScopes('bad', client: client);
+      expect(scopes, isNull);
+    });
+
+    test('getCachedDriveApi rejects cached token missing drive.file', () async {
+      final expiry = DateTime.now().toUtc().add(const Duration(minutes: 30));
+      final credentials = auth.AccessCredentials(
+        auth.AccessToken('Bearer', 'partial_token', expiry),
+        null,
+        [MyDriveAccess.driveInstallScope],
+      );
+      await TokenStorage.saveCredentials(
+        credentials,
+        grantedScopes: {MyDriveAccess.driveInstallScope},
+      );
+
+      final access = MyDriveAccess()..isTesting = true;
+      final api = await access.getCachedDriveApi();
+      expect(api, isNull);
+      expect(await TokenStorage.getTokens(), isNull);
+    });
+
+    testWidgets(
+      'DriveTab shows Enable Open with banner when drive.install is missing',
+      (tester) async {
+        bool requestedInstall = false;
+        final access = _InstallPromptMockDriveAccess(
+          onRequestInstall: () async {
+            requestedInstall = true;
+            return true;
+          },
+        );
+        access.isTesting = true;
+        access.grantedScopes = {MyDriveAccess.driveFileScope};
+        access.setAuthorized(true);
+
+        final settings = Settings();
+        final manager = FileManager(settings);
+        manager.isTesting = true;
+        manager.driveAccess = access;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(body: DriveTab(true, manager, RecentFiles())),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey('drive-install-banner')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('drive-enable-open-with-btn')),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey('drive-enable-open-with-btn')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(requestedInstall, isTrue);
+        expect(
+          find.byKey(const ValueKey('drive-install-banner')),
+          findsNothing,
+        );
+      },
+    );
+  });
+}
+
+class _InstallPromptMockDriveAccess extends MyDriveAccess {
+  final Future<bool> Function() onRequestInstall;
+  _InstallPromptMockDriveAccess({required this.onRequestInstall});
+
+  @override
+  Future<bool> checkAuthorization() async =>
+      status == DriveAccessStatus.authorized;
+
+  @override
+  Stream<List<drive.File>> listFiles({String specialQuery = ''}) async* {
+    yield [];
+  }
+
+  @override
+  Future<bool> requestDriveInstallScope() async {
+    final ok = await onRequestInstall();
+    if (ok) {
+      grantedScopes = {
+        MyDriveAccess.driveFileScope,
+        MyDriveAccess.driveInstallScope,
+      };
+      notify();
+    }
+    return ok;
+  }
 }

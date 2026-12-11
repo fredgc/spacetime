@@ -234,6 +234,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get helpTerms => 'Paslaugų teikimo sąlygos';
 
   @override
+  String get helpRecentChanges => 'Naujausi pakeitimai';
+
+  @override
   String get helpOverview => 'Apžvalga';
 
   @override

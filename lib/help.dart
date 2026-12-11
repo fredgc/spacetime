@@ -96,6 +96,35 @@ header, footer {
 ''';
   }
 
+  /// Parses an internal help link target such as `"files.html"` or
+  /// `"files.html#google-drive-setup"` into a normalized filename and optional
+  /// anchor fragment. Returns null for external or unsafe paths.
+  static ({String filename, String? fragment})? parseHelpTarget(
+    String rawTarget,
+  ) {
+    final trimmed = rawTarget.trim();
+    if (trimmed.isEmpty) return null;
+    if (RegExp(
+      r'^(https?:|mailto:|javascript:)',
+      caseSensitive: false,
+    ).hasMatch(trimmed)) {
+      return null;
+    }
+    final hashIndex = trimmed.indexOf('#');
+    String path = hashIndex >= 0 ? trimmed.substring(0, hashIndex) : trimmed;
+    final String? fragment = hashIndex >= 0
+        ? trimmed.substring(hashIndex + 1).trim()
+        : null;
+    path = path.replaceFirst(RegExp(r'^(\./|/)+'), '');
+    if (path.isEmpty || path.contains('..') || !path.endsWith('.html')) {
+      return null;
+    }
+    return (
+      filename: path,
+      fragment: (fragment != null && fragment.isNotEmpty) ? fragment : null,
+    );
+  }
+
   /// Prepares raw HTML documentation for display in the WebView.
   static String prepareHtmlContent(
     String htmlContent, {
@@ -103,6 +132,7 @@ header, footer {
     required bool isDark,
     String? versionTag,
     ColorScheme? colorScheme,
+    String? fragment,
   }) {
     if (versionTag != null && versionTag.isNotEmpty) {
       htmlContent = htmlContent.replaceAll(
@@ -209,6 +239,43 @@ header, footer {
         );
       }
     }
+    // Intercept relative .html links so clicking cross-page help links
+    // navigates inside HelpScreen on both Web and Android.
+    const helpNavScript = '''
+<script id="spacetime-help-nav">
+document.addEventListener('click', function(e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  var href = a.getAttribute('href');
+  if (!href || /^(https?:|mailto:|#|\\/version5\\/)/i.test(href)) return;
+  if (/\\.html(#.*)?\$/i.test(href)) {
+    e.preventDefault();
+    if (window.HelpNav && window.HelpNav.postMessage) {
+      window.HelpNav.postMessage(href);
+    } else if (window.parent && window.parent !== window) {
+      window.parent.postMessage('spacetime-help-nav:' + href, '*');
+    }
+  }
+});
+</script>''';
+
+    final fragmentScript = (fragment != null && fragment.isNotEmpty)
+        ? '\n<script>window.addEventListener("load", function() {'
+              ' var el = document.getElementById(${jsonEncode(fragment)});'
+              ' if (el && el.scrollIntoView) el.scrollIntoView();'
+              '});</script>'
+        : '';
+
+    final injectedScripts = '$helpNavScript$fragmentScript';
+    if (htmlContent.contains('</body>')) {
+      htmlContent = htmlContent.replaceFirst(
+        '</body>',
+        '$injectedScripts\n</body>',
+      );
+    } else {
+      htmlContent = '$htmlContent\n$injectedScripts';
+    }
+
     return htmlContent;
   }
 
@@ -225,6 +292,7 @@ class _HelpScreenState extends State<HelpScreen> {
   Color? _lastLoadedSurface;
   Color? _lastLoadedPrimary;
   late final StreamSubscription<SettingsStatus> _settingsListener;
+  void Function()? _removeWebMessageListener;
 
   @override
   void initState() {
@@ -286,8 +354,21 @@ class _HelpScreenState extends State<HelpScreen> {
       webViewController
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setNavigationDelegate(delegate);
+      try {
+        webViewController.addJavaScriptChannel(
+          'HelpNav',
+          onMessageReceived: (JavaScriptMessage message) {
+            _navigateToHelpTarget(message.message);
+          },
+        );
+      } catch (e) {
+        // Ignored if unsupported on the platform/test environment.
+      }
     } else {
       progress = 1.0;
+      _removeWebMessageListener = listenForHelpNavMessages(
+        _navigateToHelpTarget,
+      );
     }
     _settingsListener = widget.settings.statusStream().listen((status) {
       if (mounted) {
@@ -301,9 +382,21 @@ class _HelpScreenState extends State<HelpScreen> {
 
   @override
   void dispose() {
+    _removeWebMessageListener?.call();
+    _removeWebMessageListener = null;
     LocaleController.currentLocale.removeListener(_onLocaleChanged);
     _settingsListener.cancel();
     super.dispose();
+  }
+
+  void _navigateToHelpTarget(String rawTarget) {
+    final parsed = HelpScreen.parseHelpTarget(rawTarget);
+    if (parsed == null || !mounted) return;
+    setState(() {
+      _isMenuOpen = false;
+      _currentFilename = parsed.filename;
+    });
+    loadHelpFile(parsed.filename, fragment: parsed.fragment);
   }
 
   void _onLocaleChanged() {
@@ -385,7 +478,7 @@ class _HelpScreenState extends State<HelpScreen> {
     }
   }
 
-  void loadHelpFile(String filename) async {
+  void loadHelpFile(String filename, {String? fragment}) async {
     final scheme = widget.settings.theme.scheme;
     _lastLoadedBrightness = scheme.brightness;
     _lastLoadedSurface = scheme.surface;
@@ -395,6 +488,10 @@ class _HelpScreenState extends State<HelpScreen> {
       '.html',
     );
     _currentFilename = cleanBase;
+    if (cleanBase == 'changes.html' &&
+        widget.settings.shouldShowRecentChanges) {
+      unawaited(widget.settings.markRecentChangesShown());
+    }
     final localizedFilename = _resolveLocalizedFilename(cleanBase);
     try {
       String htmlContent;
@@ -451,6 +548,7 @@ class _HelpScreenState extends State<HelpScreen> {
         isDark: _lastLoadedBrightness == Brightness.dark,
         versionTag: versionTag,
         colorScheme: widget.settings.theme.scheme,
+        fragment: fragment,
       );
       await webViewController.loadHtmlString(htmlContent);
     } catch (e) {
@@ -461,7 +559,24 @@ class _HelpScreenState extends State<HelpScreen> {
   AppBar appBar(BuildContext context, {required bool isWideScreen}) {
     final l10n = context.l10n;
     return AppBar(
-      title: Text((!isWideScreen && _isMenuOpen) ? "Help Menu" : "Help & Docs"),
+      title: Row(
+        children: [
+          if (isWideScreen) ...[
+            FilledButton(
+              key: const ValueKey('help_top_ok_button'),
+              onPressed: () => popOrHome(context),
+              child: Text(l10n.ok),
+            ),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Text(
+              (!isWideScreen && _isMenuOpen) ? "Help Menu" : "Help & Docs",
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
       leading: isWideScreen
           ? null
           : IconButton(
@@ -549,6 +664,13 @@ class _HelpScreenState extends State<HelpScreen> {
         l10n.aboutSpacetime,
         "about.html",
         Icons.info_outline,
+        isSidebar: isSidebar,
+      ),
+      buildDrawerItem(
+        context,
+        l10n.helpRecentChanges,
+        "changes.html",
+        Icons.new_releases_outlined,
         isSidebar: isSidebar,
       ),
       buildDrawerItem(
@@ -686,6 +808,38 @@ class _HelpScreenState extends State<HelpScreen> {
     return WebViewWidget(controller: webViewController);
   }
 
+  Widget _buildWebViewPane(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      children: [
+        Expanded(
+          child: Stack(
+            children: [
+              Builder(builder: (BuildContext c) => webview(context)),
+              progress < 1.0
+                  ? LinearProgressIndicator(value: progress)
+                  : Container(),
+            ],
+          ),
+        ),
+        const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              FilledButton(
+                key: const ValueKey('help_ok_button'),
+                onPressed: () => popOrHome(context),
+                child: Text(l10n.ok),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
@@ -705,24 +859,7 @@ class _HelpScreenState extends State<HelpScreen> {
                     ),
                   ),
                   const VerticalDivider(width: 1, thickness: 1),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              Builder(
-                                builder: (BuildContext c) => webview(context),
-                              ),
-                              progress < 1.0
-                                  ? LinearProgressIndicator(value: progress)
-                                  : Container(),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  Expanded(child: _buildWebViewPane(context)),
                 ],
               )
             : (_isMenuOpen
@@ -730,22 +867,7 @@ class _HelpScreenState extends State<HelpScreen> {
                       color: Theme.of(context).cardColor,
                       child: buildNavigationList(context, isSidebar: false),
                     )
-                  : Column(
-                      children: <Widget>[
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              Builder(
-                                builder: (BuildContext c) => webview(context),
-                              ),
-                              progress < 1.0
-                                  ? LinearProgressIndicator(value: progress)
-                                  : Container(),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )),
+                  : _buildWebViewPane(context)),
       ),
     );
   }

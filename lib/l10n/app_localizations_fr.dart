@@ -235,6 +235,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTerms => 'Conditions d\'utilisation';
 
   @override
+  String get helpRecentChanges => 'Modifications récentes';
+
+  @override
   String get helpOverview => 'Aperçu';
 
   @override

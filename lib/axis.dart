@@ -212,7 +212,7 @@ class PlotAxis {
   void createLabels(CoordinateTransform transform, Color color) {
     labels = [];
     if (!min.isFinite || !max.isFinite || !dt.isFinite || dt <= 0) return;
-    final style = TextStyle(color: color, fontSize: 10.0);
+    final style = TextStyle(color: color, fontSize: 10.0, fontFamily: 'Roboto');
     int labelCount = ((max - min) / dt).ceil();
     if (labelCount < 0 || labelCount > 500) return;
     for (int i = 0; i < labelCount; i++) {
