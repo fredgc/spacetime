@@ -179,6 +179,7 @@ class Location extends Drawable {
     final style = TextStyle(
       color: SceneView.colorList.value[color],
       fontSize: 12,
+      fontFamily: 'Roboto',
     );
     String displayText = name;
     if (sprite == Sprite.clock && SceneView.showClockTime.value) {

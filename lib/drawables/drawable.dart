@@ -113,6 +113,7 @@ abstract class Drawable {
     final style = TextStyle(
       color: SceneView.colorList.value[color],
       fontSize: 12,
+      fontFamily: 'Roboto',
     );
     var span = TextSpan(text: name, style: style);
     textPainter = TextPainter(

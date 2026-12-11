@@ -30,6 +30,7 @@ class MyApp {
         GoRoute(path: "/settings", builder: makeSettings),
         GoRoute(path: "/help", builder: makeHelp),
         GoRoute(path: "/about", builder: makeHelp),
+        GoRoute(path: "/changes", builder: makeHelp),
         GoRoute(path: "/privacy", builder: makeHelp),
         GoRoute(path: "/terms", builder: makeHelp),
       ],
@@ -132,6 +133,9 @@ class MyApp {
     if (state.uri.path == "/about") {
       initialPage = "about.html";
       fixAddressBar(context, "/about");
+    } else if (state.uri.path == "/changes") {
+      initialPage = "changes.html";
+      fixAddressBar(context, "/changes");
     } else if (state.uri.path == "/privacy") {
       initialPage = "privacy.html";
       fixAddressBar(context, "/privacy");

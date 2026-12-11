@@ -232,6 +232,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helpTerms => '服务条款';
 
   @override
+  String get helpRecentChanges => '最近更新';
+
+  @override
   String get helpOverview => '概述';
 
   @override

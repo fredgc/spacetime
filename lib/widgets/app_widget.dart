@@ -84,6 +84,7 @@ class AppWidgetState extends State<AppWidget>
     super.initState();
     _settingsListener = widget.settings.statusStream().listen((status) {
       updateSettings();
+      _maybeShowRecentChanges();
       if (mounted) setState(() {});
     });
     animator = MyAnimator(this, widget.sceneViewer);
@@ -92,6 +93,17 @@ class AppWidgetState extends State<AppWidget>
     KeyboardDetector.hasKeyboard.addListener(_onKeyboardChanged);
     LocaleController.currentLocale.addListener(_onLocaleChanged);
     HardwareKeyboard.instance.addHandler(keyHandler);
+    _maybeShowRecentChanges();
+  }
+
+  void _maybeShowRecentChanges() {
+    if (!widget.settings.shouldShowRecentChanges) return;
+    unawaited(widget.settings.markRecentChangesShown());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.push('/changes');
+      }
+    });
   }
 
   void _setupSceneViewer() {
@@ -353,6 +365,10 @@ class AppWidgetState extends State<AppWidget>
         PopupMenuItem<String>(
           value: '/about',
           child: Text('${l10n.aboutSpacetime} v${widget.settings.fullVersion}'),
+        ),
+        PopupMenuItem<String>(
+          value: '/changes',
+          child: Text(l10n.helpRecentChanges),
         ),
         PopupMenuItem<String>(
           value: '/help?page=overview.html',

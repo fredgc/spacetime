@@ -141,6 +141,8 @@ class DriveState extends State<DriveTab> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ?avatar,
+          if (access.isMissingDriveInstallScope)
+            _buildDriveInstallBanner(context),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 16.0,
@@ -220,8 +222,58 @@ class DriveState extends State<DriveTab> {
     );
   }
 
+  Widget _buildDriveInstallBanner(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
+      child: Container(
+        key: const ValueKey('drive-install-banner'),
+        padding: const EdgeInsets.all(12.0),
+        decoration: BoxDecoration(
+          color: colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12.0,
+          runSpacing: 8.0,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Text(
+                'Google Drive "Open with" is not enabled. To open .spacetime '
+                'files directly from Google Drive, re-authorize and check '
+                '"Connect itself to your Google Drive".',
+                style: TextStyle(
+                  color: colorScheme.onSecondaryContainer,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+            ElevatedButton.icon(
+              key: const ValueKey('drive-enable-open-with-btn'),
+              icon: const Icon(Icons.add_to_drive, size: 18),
+              label: const Text('Enable "Open with"'),
+              onPressed: () async {
+                await access.requestDriveInstallScope();
+                if (mounted) {
+                  setState(() {
+                    _authorized = access.status == DriveAccessStatus.authorized;
+                  });
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   String? _getFileOwnerDisplay(File file) {
-    if (file.owners == null || file.owners!.isEmpty) return '-no owner-';
+    if (file.owners == null || file.owners!.isEmpty) {
+      return file.driveId != null ? 'Shared Drive' : '-no owner-';
+    }
 
     final String? currentUserEmail =
         access.user?.email.toLowerCase() ??

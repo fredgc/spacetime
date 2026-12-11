@@ -11,6 +11,8 @@ and planes of simultaneity, such as those presented in Einstein’s book
 
 -   [Launch Spacetime Drawing Tool][app]
 
+-   [Recent Changes][changes]
+
 -   [Privacy Policy][privacy]
 
 -   [Terms of Service][terms]
@@ -18,7 +20,13 @@ and planes of simultaneity, such as those presented in Einstein’s book
 This application is written in Dart with Flutter—the source code is available
 on GitHub at [https://github.com/fredgc/spacetime][github].
 
-Found a bug or have a feature request? [File an issue on GitHub][issues].
+## Support & Contact
+
+For help, questions, bug reports, or feedback:
+
+-   **Email:** [play-store@gchouse.org](mailto:play-store@gchouse.org)
+
+-   **GitHub Issues:** [File an issue on GitHub][issues]
 
 The previous version (v5) was written in JavaScript. You can still run the
 [Version 5 Drawing Tool][v5tool], and audio recordings of lessons from version
@@ -41,9 +49,11 @@ Policy][privacy] and [Terms of Service][terms] for details.
 
 [app]: https://spacetime.gchouse.org/
 
-[privacy]: https://spacetime.gchouse.org/privacy.html
+[changes]: changes.html
 
-[terms]: https://spacetime.gchouse.org/terms.html
+[privacy]: privacy.html
+
+[terms]: terms.html
 
 [book]:
 https://en.wikipedia.org/wiki/Relativity:_The_Special_and_the_General_Theory

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>File Management</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="css/doc_style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">File Management</h1>
+</header>
+<p>The left-hand drawer (accessible via the Menu icon) provides file and
+clipboard options:</p>
+<h2 id="file-options">1. File Options</h2>
+<ul>
+<li><p><strong>New</strong>: Clears the current scene to start drawing
+on a blank canvas.</p></li>
+<li><p><strong>Open</strong>: Prompts you to load a drawing from:</p>
+<ul>
+<li><p><strong>Recent</strong>: Reopen recently used drawings, upload a
+local file (<strong>Upload from file</strong>), or paste from the
+clipboard (<strong>Load from Clipboard</strong>).</p></li>
+<li><p><strong>Local Data</strong>: Pick files saved in the device’s
+local app storage.</p></li>
+<li><p><strong>Google Drive</strong>: Access synced drawings from your
+Google Drive files.</p></li>
+</ul></li>
+<li><p><strong>Save</strong>: Saves the current drawing to local
+storage, the clipboard, or Google Drive.</p></li>
+<li><p><strong>Save As</strong>: Saves the current drawing to a new
+location (Local Data, Google Drive, or local file download).</p></li>
+</ul>
+<h2 id="clipboard-integration">2. Clipboard Integration</h2>
+<ul>
+<li><p><strong>Copy to Clipboard</strong>: Copies the scene serialized
+as a raw JSON string or as a shareable URL containing the encoded JSON
+data.</p></li>
+<li><p><strong>Paste from Clipboard</strong>: Parses a copied JSON
+string or shareable URL from your clipboard and loads the
+drawing.</p></li>
+</ul>
+<h2 id="upload-download">3. Upload / Download</h2>
+<ul>
+<li><p><strong>Upload</strong>: Import a JSON file from your computer’s
+filesystem via <strong>File -&gt; Open -&gt; Recent -&gt; Upload from
+file</strong>.</p></li>
+<li><p><strong>Download</strong>: Export the active scene as a
+downloadable JSON file via <strong>File -&gt; Save As -&gt;
+Recent</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">4. Google Drive Setup and Old Files</h2>
+<p>To protect your privacy, Version 6 uses Google Drive’s limited
+per-file permission (<code>drive.file</code>). Spacetime can only access
+files created by this version or files you explicitly open with
+Spacetime from Google Drive.</p>
+<h3 id="connecting-inside-spacetime">Connecting Inside Spacetime</h3>
+<ul>
+<li><p>Open the <strong>Menu</strong> (top-left icon), expand
+<strong>File</strong>, and select <strong>Open</strong> or <strong>Save
+As</strong>.</p></li>
+<li><p>Switch to the <strong>Google Drive</strong> tab.</p></li>
+<li><p>Sign in with your Google account and approve access when
+prompted. Leave both permission checkboxes checked so Spacetime can
+access your drawings and register <strong>Open with</strong> in Google
+Drive.</p></li>
+</ul>
+<h3 id="installing-connecting-in-google-drive-web">Installing /
+Connecting in Google Drive (Web)</h3>
+<p>To open Spacetime files directly from Google Drive using <strong>Open
+with</strong>:</p>
+<ul>
+<li><p>Open <a href="https://drive.google.com">Google Drive</a> in your
+browser.</p></li>
+<li><p>Click the <strong>Settings</strong> gear icon (top right), choose
+<strong>Settings</strong>, and select <strong>Manage
+apps</strong>.</p></li>
+<li><p>Confirm <strong>Spacetime Drawing Tool</strong> is listed, or
+click <strong>Connect more apps</strong> and install <strong>Spacetime
+Drawing Tool</strong> from the Google Workspace Marketplace.</p></li>
+<li><p>Optionally check <strong>Use by default</strong> so
+double-clicking a Spacetime file in Google Drive opens it directly in
+the app.</p></li>
+</ul>
+<h3 id="troubleshooting">Troubleshooting Authorization (Pre-6.4
+Users)</h3>
+<p>If you have trouble authorizing Google Drive and previously used an
+older version of Spacetime (before version 6.4), you may need to
+uninstall the app from Google Drive and then re-install it:</p>
+<ul>
+<li><p>In <a href="https://drive.google.com">Google Drive</a>, go to
+<strong>Settings -&gt; Manage apps</strong>.</p></li>
+<li><p>Find <strong>Spacetime Drawing Tool</strong>, click
+<strong>Options</strong>, and choose <strong>Disconnect from
+Drive</strong>.</p></li>
+<li><p>Click <strong>Connect more apps</strong> and re-install
+<strong>Spacetime Drawing Tool</strong>, then sign in again inside the
+app.</p></li>
+<li><p>In Google Drive, if you see two apps named <strong>Spacetime
+Drawing Tool</strong>, use the one whose icon has a purple background
+with green text. The one with a green triangle and purple text is old
+and broken.</p></li>
+</ul>
+<h3 id="loading-old-files-version-6.3-and-earlier">Loading Old Files
+(Version 6.3 and Earlier)</h3>
+<p>Because Version 6 uses per-file Drive permission and Version 6.4
+switched to a new Google Drive integration, files saved in Version 6.3
+or earlier will not appear in <strong>File -&gt; Open -&gt; Google
+Drive</strong> until you grant Version 6.4 access to them.</p>
+<p>You can load old files in any of these ways:</p>
+<ul>
+<li><p><strong>Open directly from Google Drive (“Open with”)</strong>:
+Locate your old file in <a href="https://drive.google.com">Google
+Drive</a>, right-click it, and choose <strong>Open with -&gt; Spacetime
+Drawing Tool</strong> (the purple-background icon). Once opened this
+way, the file is authorized for Version 6.4 and will appear in
+<strong>File -&gt; Open -&gt; Google Drive</strong> and your recent
+files list.</p></li>
+<li><p><strong>Upload a local file</strong>: Download the old file from
+Google Drive (or locate it on your device), then go to <strong>Menu
+-&gt; File -&gt; Open</strong>, stay on the <strong>Recent</strong> tab,
+and click <strong>Upload from file</strong>. You can then save a new
+copy to Google Drive via <strong>File -&gt; Save As -&gt; Google
+Drive</strong>.</p></li>
+<li><p><strong>Paste from Clipboard</strong>: Copy the drawing JSON text
+(for example, from <a
+href="https://spacetime.gchouse.org/version5/index.html">Version 5</a>),
+then go to <strong>Menu -&gt; File -&gt; Open</strong> and click
+<strong>Load from Clipboard</strong>.</p></li>
+</ul>
+<h3 id="version-5-files">Loading Old Files (Version 5 and Earlier)</h3>
+<p>Version 6 is backward-compatible with drawings saved in Version 5 and
+earlier, which used a legacy JSON file format. When you load an older
+file, it is automatically converted to the Version 6 format. If the
+objects appear too small or are not positioned well on screen, open the
+right-hand menu, select <strong>View</strong>, and click <strong>Fit
+Scene</strong>.</p>
+</body>
+</html>

@@ -96,6 +96,8 @@ regulations:
 The Spacetime Drawing Tool is an open-source educational project. If you have
 questions or feedback regarding this Privacy Policy:
 
+* **Email:** [play-store@gchouse.org](mailto:play-store@gchouse.org)
+
 * **File an Issue on GitHub:**
   [https://github.com/fredgc/spacetime/issues](https://github.com/fredgc/spacetime/issues)
 

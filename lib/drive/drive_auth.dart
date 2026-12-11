@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:extension_google_sign_in_as_googleapis_auth/extension_google_sign_in_as_googleapis_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -25,15 +27,32 @@ class MyDriveAccess {
   Map<String, String>? cachedUserInfo;
   DriveApi? driveApi;
   String? lastAuthError;
+  Set<String>? grantedScopes;
+
+  static const String webClientId =
+      '1041694639730-oa06779cdjb0jpud2sonbio5khu2lkl1.apps.googleusercontent.com';
 
   static final String mimeType = 'application/spacetime';
 
-  static final scopes = [DriveApi.driveFileScope];
+  static const String driveFileScope = DriveApi.driveFileScope;
+  static const String driveInstallScope =
+      'https://www.googleapis.com/auth/drive.install';
+
+  static final scopes = [driveFileScope, driveInstallScope];
+
+  bool get hasDriveFileScope =>
+      grantedScopes == null || grantedScopes!.contains(driveFileScope);
+
+  bool get hasDriveInstallScope =>
+      grantedScopes == null || grantedScopes!.contains(driveInstallScope);
+
+  bool get isMissingDriveInstallScope =>
+      grantedScopes != null && !grantedScopes!.contains(driveInstallScope);
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
   bool isTesting = false;
 
   final String fields =
-      'id, name, description, kind, mimeType, owners, permissions, size, version, modifiedTime';
+      'id, name, description, kind, mimeType, owners, permissions, size, version, modifiedTime, driveId';
 
   static final String wasAuthorizedString = 'was_authorized';
   static final String rememberMeString = 'remember_me';
@@ -65,7 +84,7 @@ class MyDriveAccess {
       status = DriveAccessStatus.loggedOut;
       return;
     }
-    await _googleSignIn.initialize();
+    await _googleSignIn.initialize(serverClientId: kIsWeb ? null : webClientId);
     _googleSignIn.authenticationEvents
         .listen(_handleAuthenticationEvent)
         .onError(_handleAuthenticationError);
@@ -115,13 +134,29 @@ class MyDriveAccess {
           final auth.AuthClient client = authorization.authClient(
             scopes: scopes,
           );
-          await TokenStorage.saveCredentials(client.credentials);
+          final Set<String>? tokenScopes = await fetchGrantedScopes(
+            client.credentials.accessToken.data,
+          );
+          if (tokenScopes != null) {
+            grantedScopes = tokenScopes;
+            if (!tokenScopes.contains(driveFileScope)) {
+              await TokenStorage.clearCredentials();
+              driveApi = null;
+              status = DriveAccessStatus.loggedIn;
+              return;
+            }
+          }
+          await TokenStorage.saveCredentials(
+            client.credentials,
+            grantedScopes: grantedScopes,
+          );
           driveApi = DriveApi(client);
           status = DriveAccessStatus.authorized;
           return;
         }
 
         await TokenStorage.clearCredentials();
+        grantedScopes = null;
         driveApi = null;
         status = DriveAccessStatus.loggedIn;
         break;
@@ -130,6 +165,7 @@ class MyDriveAccess {
         lastAuthError = null;
         user = null;
         cachedUserInfo = null;
+        grantedScopes = null;
         driveApi = null;
         await TokenStorage.clearTokens();
         status = DriveAccessStatus.loggedOut;
@@ -176,6 +212,30 @@ class MyDriveAccess {
 
     final refreshToken = savedTokens['refresh_token'];
     final idToken = savedTokens['id_token'];
+    final savedScopesRaw = savedTokens['granted_scopes'];
+    if (savedScopesRaw != null && savedScopesRaw.isNotEmpty) {
+      grantedScopes = savedScopesRaw
+          .split(RegExp(r'\s+'))
+          .where((s) => s.isNotEmpty)
+          .toSet();
+      if (!grantedScopes!.contains(driveFileScope)) {
+        Log.drive.log(
+          'PURPLE: Cached token missing drive.file scope; clearing.',
+        );
+        await TokenStorage.clearCredentials();
+        return null;
+      }
+    } else if (!isTesting) {
+      final fetched = await fetchGrantedScopes(accessToken);
+      if (fetched != null) {
+        grantedScopes = fetched;
+        if (!fetched.contains(driveFileScope)) {
+          await TokenStorage.clearCredentials();
+          return null;
+        }
+        await TokenStorage.saveGrantedScopes(fetched);
+      }
+    }
     final credentials = auth.AccessCredentials(
       auth.AccessToken('Bearer', accessToken, expiry),
       refreshToken,
@@ -250,10 +310,51 @@ class MyDriveAccess {
     lastAuthError = null;
     user = null;
     cachedUserInfo = null;
+    grantedScopes = null;
     driveApi = null;
     await TokenStorage.clearTokens();
     status = DriveAccessStatus.loggedOut;
     return _googleSignIn.disconnect();
+  }
+
+  /// Queries Google's tokeninfo endpoint to inspect the exact OAuth scopes
+  /// granted to [accessToken]. Returns null if the lookup fails or in tests.
+  Future<Set<String>?> fetchGrantedScopes(
+    String accessToken, {
+    http.Client? client,
+  }) async {
+    if (isTesting && client == null) return null;
+    final httpClient = client ?? http.Client();
+    try {
+      final uri = Uri.https('www.googleapis.com', '/oauth2/v3/tokeninfo', {
+        'access_token': accessToken,
+      });
+      final response = await httpClient.get(uri);
+      if (response.statusCode != 200) {
+        Log.drive.log(
+          'PURPLE: tokeninfo returned ${response.statusCode}; skipping scope check.',
+        );
+        return null;
+      }
+      final dynamic decoded = jsonDecode(response.body);
+      if (decoded is Map<String, dynamic>) {
+        final scopeStr = decoded['scope'];
+        if (scopeStr is String) {
+          final parsed = scopeStr
+              .split(RegExp(r'\s+'))
+              .where((s) => s.isNotEmpty)
+              .toSet();
+          Log.drive.log('PURPLE: tokeninfo granted scopes: $parsed');
+          return parsed;
+        }
+      }
+      return null;
+    } catch (e) {
+      Log.drive.log('PURPLE: Error checking tokeninfo scopes: $e');
+      return null;
+    } finally {
+      if (client == null) httpClient.close();
+    }
   }
 
   Future<bool> checkAuthorization() async {
@@ -270,7 +371,22 @@ class MyDriveAccess {
           .authorizationForScopes(scopes);
       if (authorization != null) {
         final auth.AuthClient client = authorization.authClient(scopes: scopes);
-        await TokenStorage.saveCredentials(client.credentials);
+        final Set<String>? tokenScopes = await fetchGrantedScopes(
+          client.credentials.accessToken.data,
+        );
+        if (tokenScopes != null) {
+          grantedScopes = tokenScopes;
+          if (!tokenScopes.contains(driveFileScope)) {
+            await TokenStorage.clearCredentials();
+            driveApi = null;
+            setAuthorized(false);
+            return false;
+          }
+        }
+        await TokenStorage.saveCredentials(
+          client.credentials,
+          grantedScopes: grantedScopes,
+        );
         driveApi = DriveApi(client);
         setAuthorized(true);
         return true;
@@ -329,9 +445,32 @@ class MyDriveAccess {
           .authorizationClient
           .authorizeScopes(scopes);
       final auth.AuthClient client = authorization.authClient(scopes: scopes);
-      await TokenStorage.saveCredentials(client.credentials);
+      final Set<String>? tokenScopes = await fetchGrantedScopes(
+        client.credentials.accessToken.data,
+      );
+      if (tokenScopes != null) {
+        grantedScopes = tokenScopes;
+        if (!tokenScopes.contains(driveFileScope)) {
+          Log.drive.log('RED: User did not grant drive.file scope.');
+          lastAuthError =
+              'Google Drive file access was not granted. Please click '
+              '"REQUEST PERMISSIONS" and check the box for '
+              '"See, edit, create, and delete only the specific Google Drive '
+              'files you use with this app" so Spacetime can open and save '
+              'your drawings.';
+          await TokenStorage.clearCredentials();
+          driveApi = null;
+          setAuthorized(false);
+          return false;
+        }
+      }
+      await TokenStorage.saveCredentials(
+        client.credentials,
+        grantedScopes: grantedScopes,
+      );
       driveApi = DriveApi(client);
       setAuthorized(true);
+      notify();
       return true;
     } catch (e) {
       Log.drive.log('Error requesting scopes: $e');
@@ -339,6 +478,20 @@ class MyDriveAccess {
       setAuthorized(false);
       return false;
     }
+  }
+
+  /// Prompts the user to grant the missing `drive.install` ("Open with")
+  /// permission. If the current session was restored from cached tokens
+  /// without an active [GoogleSignInAccount], clears credentials so the
+  /// sign-in/authorization screen is shown.
+  Future<bool> requestDriveInstallScope() async {
+    if (user != null) {
+      return requestScopes();
+    }
+    driveApi = null;
+    await TokenStorage.clearCredentials();
+    setAuthorized(false);
+    return false;
   }
 
   bool isAuthError(Object err) {
@@ -366,7 +519,13 @@ class MyDriveAccess {
     Log.drive.log('PURPLE: $this getFileById $id');
     if (!await getAuthorization(context)) return null;
     try {
-      File file = await driveApi!.files.get(id, $fields: fields) as File;
+      File file =
+          await driveApi!.files.get(
+                id,
+                $fields: fields,
+                supportsAllDrives: true,
+              )
+              as File;
       logFile('getFileby id $id', file);
       return file;
     } catch (err) {
@@ -377,7 +536,12 @@ class MyDriveAccess {
         if (await getAuthorization(context)) {
           try {
             File retryFile =
-                await driveApi!.files.get(id, $fields: fields) as File;
+                await driveApi!.files.get(
+                      id,
+                      $fields: fields,
+                      supportsAllDrives: true,
+                    )
+                    as File;
             logFile('getFileby id $id after reauth', retryFile);
             return retryFile;
           } catch (retryErr) {
@@ -403,7 +567,11 @@ class MyDriveAccess {
       file.name = title;
       file.description = description;
       file.mimeType = mimeType;
-      file = await driveApi!.files.create(file, uploadMedia: media);
+      file = await driveApi!.files.create(
+        file,
+        uploadMedia: media,
+        supportsAllDrives: true,
+      );
       Log.drive.log('PURPLE: $this Finished create file. result = $file.');
       logFile('create', file);
       return file;
@@ -439,6 +607,7 @@ class MyDriveAccess {
         request,
         file.id!,
         uploadMedia: media,
+        supportsAllDrives: true,
       );
       Log.drive.log('PURPLE: $this Finished update file. result = $file.');
       logFile('update request', request);
@@ -463,6 +632,7 @@ class MyDriveAccess {
           await driveApi!.files.get(
                 file.id!,
                 downloadOptions: DownloadOptions.fullMedia,
+                supportsAllDrives: true,
               )
               as Media;
       Log.drive.log('PURPLE: $this Finished update file. result = $media.');
@@ -478,6 +648,7 @@ class MyDriveAccess {
                 await driveApi!.files.get(
                       file.id!,
                       downloadOptions: DownloadOptions.fullMedia,
+                      supportsAllDrives: true,
                     )
                     as Media;
             return retryMedia;
@@ -495,7 +666,6 @@ class MyDriveAccess {
     Log.drive.log('PURPLE: $this listFiles. driveApi = $driveApi');
     if (driveApi == null) throw Exception('You aint Logged in.');
 
-    final List<String> queries = [];
     final String trimmedSpecial = specialQuery.trim();
     final String specialSuffix = trimmedSpecial.isNotEmpty
         ? (trimmedSpecial.toLowerCase().startsWith('and ')
@@ -503,54 +673,47 @@ class MyDriveAccess {
               : ' and $trimmedSpecial')
         : '';
 
-    queries.add(
-      "trashed = false and mimeType = '$mimeType' and 'me' in owners$specialSuffix",
-    );
-
-    queries.add(
-      "trashed = false and mimeType = '$mimeType' and sharedWithMe = true$specialSuffix",
-    );
+    final String fullQuery =
+        "trashed = false and mimeType = '$mimeType'$specialSuffix";
 
     final Set<String> seenIds = {};
 
     try {
-      for (final fullQuery in queries) {
-        String? pageToken;
-        do {
-          Log.drive.log('Query: $fullQuery');
-          FileList list = await driveApi!.files.list(
-            q: fullQuery,
-            spaces: 'drive',
-            pageToken: pageToken,
-            supportsAllDrives: true,
-            includeItemsFromAllDrives: true,
-            orderBy: 'modifiedTime desc',
-            $fields: 'nextPageToken, files($fields)',
-          );
-          if (list.files != null && list.files!.isNotEmpty) {
-            List<File> uniqueFiles = [];
-            for (File file in list.files!) {
-              logFile(' list', file);
+      String? pageToken;
+      do {
+        Log.drive.log('Query: $fullQuery');
+        FileList list = await driveApi!.files.list(
+          q: fullQuery,
+          spaces: 'drive',
+          pageToken: pageToken,
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
+          orderBy: 'modifiedTime desc',
+          $fields: 'nextPageToken, files($fields)',
+        );
+        if (list.files != null && list.files!.isNotEmpty) {
+          List<File> uniqueFiles = [];
+          for (File file in list.files!) {
+            logFile(' list', file);
 
-              if (file.id != null && seenIds.add(file.id!)) {
-                uniqueFiles.add(file);
-              }
-            }
-            if (uniqueFiles.isNotEmpty) {
-              Log.drive.log(
-                'PURPLE: $this list files Count = ${uniqueFiles.length}',
-              );
-              int count = 0;
-              for (File file in uniqueFiles) {
-                count++;
-                logFile(' list $count', file);
-              }
-              yield uniqueFiles;
+            if (file.id != null && seenIds.add(file.id!)) {
+              uniqueFiles.add(file);
             }
           }
-          pageToken = list.nextPageToken;
-        } while (pageToken != null && pageToken.isNotEmpty);
-      }
+          if (uniqueFiles.isNotEmpty) {
+            Log.drive.log(
+              'PURPLE: $this list files Count = ${uniqueFiles.length}',
+            );
+            int count = 0;
+            for (File file in uniqueFiles) {
+              count++;
+              logFile(' list $count', file);
+            }
+            yield uniqueFiles;
+          }
+        }
+        pageToken = list.nextPageToken;
+      } while (pageToken != null && pageToken.isNotEmpty);
     } catch (err) {
       Log.drive.log('PURPLE: $this Error listFiles: $err');
       await _handleAuthError(err);
@@ -788,12 +951,36 @@ class DriveAuthorizeWidgetState extends State<DriveAuthorizeWidget> {
                 const SizedBox(height: 12),
               ],
               if (!_authorized) ...<Widget>[
-                const Text(
-                  'Additional permissions needed to access Google Drive files.',
-                  textAlign: TextAlign.center,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      const Text(
+                        'Google Drive permissions needed:',
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        '• File access (required to open and save drawings): '
+                        'On the next screen, check "See, edit, create, and '
+                        'delete only the specific Google Drive files you use '
+                        'with this app." Spacetime can only access drawings '
+                        'you create or open with it—not your other Drive files.',
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        '• Open from Google Drive (optional): '
+                        'Check "Connect itself to your Google Drive" to open '
+                        '.spacetime files directly via Google Drive\'s '
+                        '"Open with" menu.',
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 ElevatedButton(
+                  key: const ValueKey('drive-request-permissions-btn'),
                   onPressed: _handleAuthorizeScopes,
                   child: const Text('REQUEST PERMISSIONS'),
                 ),
@@ -858,8 +1045,9 @@ class TokenStorage {
   static const _storage = FlutterSecureStorage();
 
   static Future<void> saveCredentials(
-    auth.AccessCredentials credentials,
-  ) async {
+    auth.AccessCredentials credentials, {
+    Set<String>? grantedScopes,
+  }) async {
     try {
       await _storage.write(
         key: 'access_token',
@@ -882,9 +1070,20 @@ class TokenStorage {
         key: 'expiry_date',
         value: credentials.accessToken.expiry.toUtc().toIso8601String(),
       );
+      if (grantedScopes != null) {
+        await saveGrantedScopes(grantedScopes);
+      }
       Log.drive.log('PURPLE: save tokens.');
     } catch (e) {
       Log.drive.log('RED: Error saving tokens: $e');
+    }
+  }
+
+  static Future<void> saveGrantedScopes(Set<String> scopes) async {
+    try {
+      await _storage.write(key: 'granted_scopes', value: scopes.join(' '));
+    } catch (e) {
+      Log.drive.log('RED: Error saving granted scopes: $e');
     }
   }
 
@@ -937,6 +1136,7 @@ class TokenStorage {
       final refreshToken = await _storage.read(key: 'refresh_token');
       final idToken = await _storage.read(key: 'id_token');
       final expiryDateString = await _storage.read(key: 'expiry_date');
+      final grantedScopes = await _storage.read(key: 'granted_scopes');
 
       if (accessToken != null && expiryDateString != null) {
         Log.drive.log('PURPLE: loaded tokens.');
@@ -945,6 +1145,7 @@ class TokenStorage {
           'refresh_token': ?refreshToken,
           'id_token': ?idToken,
           'expiry_date': expiryDateString,
+          'granted_scopes': ?grantedScopes,
         };
       }
     } catch (e) {
@@ -959,6 +1160,7 @@ class TokenStorage {
       await _storage.delete(key: 'refresh_token');
       await _storage.delete(key: 'id_token');
       await _storage.delete(key: 'expiry_date');
+      await _storage.delete(key: 'granted_scopes');
       Log.drive.log('PURPLE: cleared credentials.');
     } catch (e) {
       Log.drive.log('RED: Error clearing credentials: $e');

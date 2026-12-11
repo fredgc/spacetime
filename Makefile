@@ -1,11 +1,10 @@
 SHELL := /bin/bash
 PROJECT := $(notdir $(CURDIR))
 
-DRIVE_ICON_SIZES := 256 128 64 32 16
+DRIVE_ICON_SIZES := 256 128 96 64 48 32 16
 DRIVE_ICONS := $(patsubst %,assets/icons/drive-icon-%.png,$(DRIVE_ICON_SIZES))
-FIREBASE_FILES := lib/firebase_options.dart android/app/google-services.json firebase.json
 
-ASSETS := docs web/favicon.ico web/favicon.png web/about.html web/privacy.html web/terms.html web/privacy_es.html web/terms_es.html $(DRIVE_ICONS) lib/transform.g.dart lib/tutorials.g.dart $(FIREBASE_FILES)
+ASSETS := docs web/favicon.ico web/favicon.png web/about.html web/changes.html web/files.html web/privacy.html web/terms.html web/privacy_es.html web/terms_es.html $(DRIVE_ICONS) lib/transform.g.dart lib/tutorials.g.dart
 
 web: $(ASSETS)
 	flutter build web
@@ -48,13 +47,18 @@ DEV_TUTORIALS_MD := $(wildcard assets/dev/tutorials/*.md)
 
 .PHONY: web apk apk-release aab play-store-assets docs stage test test-fast test-all test-stress release ASSETS audit
 
-docs: $(USER_DOCS_HTML) $(DEV_DOCS_HTML) web/about.html web/privacy.html web/terms.html web/privacy_es.html web/terms_es.html
+docs: $(USER_DOCS_HTML) $(DEV_DOCS_HTML) web/about.html web/changes.html web/files.html web/privacy.html web/terms.html web/privacy_es.html web/terms_es.html
 
 assets/%.html: doc/%.md
 	@mkdir -p assets
 	pandoc $< -s --mathml --css=css/doc_style.css -o $@
 
 web/about.html: assets/about.html
+	@mkdir -p web/css
+	cp -f assets/css/doc_style.css web/css/doc_style.css 2>/dev/null || true
+	sed 's/ (v{{ VERSION }})//g' $< > $@
+
+web/changes.html: assets/changes.html
 	@mkdir -p web/css
 	cp -f assets/css/doc_style.css web/css/doc_style.css 2>/dev/null || true
 	sed 's/ (v{{ VERSION }})//g' $< > $@
@@ -119,6 +123,3 @@ lib/transform.g.dart: lib/transform.dart
 
 lib/tutorials.g.dart: $(TUTORIALS_MD) $(DEV_TUTORIALS_MD) generate_tutorials.py
 	python3 generate_tutorials.py
-
-$(FIREBASE_FILES):
-	flutterfire configure -y
