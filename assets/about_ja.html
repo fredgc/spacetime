@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>about_ja</title>
+  <title>時空図描画ツール (v{{ VERSION }})</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,15 +24,52 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="spacetime-について-v-version">Spacetime について (v{{ VERSION
-}})</h1>
-<p>Spacetimeは、ミンコフスキー時空図を用いてアインシュタインの特殊相対性理論を視覚的・対話的に学ぶための教育用作図ツールです。</p>
-<h2 id="主な機能">主な機能</h2>
+<header id="title-block-header">
+<h1 class="title">時空図描画ツール (v{{ VERSION }})</h1>
+</header>
+<p><strong>時空図描画ツール（Spacetime Drawing
+Tool）</strong>は、特殊相対性理論の思考実験を
+学び、視覚化するための対話型アプリです。</p>
+<p>アインシュタインの著書『<a
+href="https://en.wikipedia.org/wiki/Relativity:_The_Special_and_the_General_Theory">相対性理論</a>』で紹介される世界線・事象・光円錐
+・同時面などの時空図を作成できます。</p>
 <ul>
-<li><p><strong>対話的時空図</strong>：世界線、光円錐、事象、同時面を自由に描画。</p></li>
-<li><p><strong>ローレンツ変換</strong>：異なる速度の慣性系間を連続的に変換。</p></li>
-<li><p><strong>物理仮説の比較</strong>：相対論、エーテル説、光源速度説の違いを比較。</p></li>
-<li><p><strong>インタラクティブチュートリアル</strong>：時間の遅れ、長さの収縮、双子のパラドックス等を体験。</p></li>
+<li><p><a
+href="https://spacetime.gchouse.org/">時空図描画ツールを起動</a></p></li>
+<li><p><a
+href="files.html#sharing-links">ファイル管理と授業用共有リンク</a></p></li>
+<li><p><a href="changes.html">最近の変更点</a></p></li>
+<li><p><a href="privacy_ja.html">プライバシーポリシー</a></p></li>
+<li><p><a href="terms_ja.html">利用規約</a></p></li>
 </ul>
+<p>このアプリは Dart と Flutter で開発されており、ソースコードは GitHub
+(<a
+href="https://github.com/fredgc/spacetime">https://github.com/fredgc/spacetime</a>)
+で公開されています。</p>
+<h2 id="サポートとお問い合わせ">サポートとお問い合わせ</h2>
+<p>ご質問・バグ報告・ご意見は以下までご連絡ください。</p>
+<ul>
+<li><p><strong>メール:</strong> <a
+href="mailto:play-store@gchouse.org">play-store@gchouse.org</a></p></li>
+<li><p><strong>GitHub Issues:</strong> <a
+href="https://github.com/fredgc/spacetime/issues">GitHub
+で報告する</a></p></li>
+</ul>
+<p>旧バージョン (v5) は JavaScript で作成されています。<a
+href="https://spacetime.gchouse.org/version5/index.html">バージョン 5
+描画ツール</a> および<a
+href="https://spacetime.gchouse.org/version5/lessons/help.html">バージョン
+5 ヘルプ</a>も引き続き利用できます。</p>
+<p>その他のアプリは <a
+href="https://www.gchouse.org">www.gchouse.org</a>
+でご覧いただけます。</p>
+<h2 id="プライバシーとデータ保持">プライバシーとデータ保持</h2>
+<p>設定はご利用の端末にローカル保存（SharedPreferences /
+LocalStorage）され、 <code>gchouse.org</code>
+サーバーには個人データを送信・保存しません。</p>
+<p>図面はローカルにダウンロードするか、Google サインイン経由で Google
+ドライブに 保存・読み込みできます。詳細は<a
+href="privacy_ja.html">プライバシーポリシー</a>および<a
+href="terms_ja.html">利用規約</a> をご覧ください。</p>
 </body>
 </html>

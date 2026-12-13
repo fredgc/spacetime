@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>files_ja</title>
+  <title>ファイル管理</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,14 +24,73 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="ファイル管理">ファイル管理</h1>
-<p>Spacetimeでは図面の保存、読み込み、共有が可能です。</p>
-<h2 id="機能">機能</h2>
+<header id="title-block-header">
+<h1 class="title">ファイル管理</h1>
+</header>
+<p>左側のメニュー（メニューアイコン）からファイル操作とクリップボード機能を利用できます。</p>
+<h2 id="ファイル操作">1. ファイル操作</h2>
 <ul>
-<li><p><strong>新規作成</strong>：新しい空のキャンバスを作成。</p></li>
-<li><p><strong>開く</strong>：端末内またはGoogleドライブから保存ファイルを開く。</p></li>
-<li><p><strong>保存/名前を付けて保存</strong>：現在のシーンをタイトルと説明付きで保存。</p></li>
-<li><p><strong>共有</strong>：JSON形式で図面データをエクスポート。</p></li>
+<li><p><strong>新規</strong>:
+現在のシーンを消去して白紙から描画します。</p></li>
+<li><p><strong>開く</strong>:
+<strong>最近使用</strong>（<strong>ファイルからアップロード</strong>、<strong>クリップボードから
+読み込み</strong>を含む）、<strong>ローカルデータ</strong>、または
+<strong>Google ドライブ</strong>から開きます。</p></li>
+<li><p><strong>保存 / 名前を付けて保存</strong>:
+ローカル保存、クリップボード、ダウンロード、または Google
+ドライブへ保存します。</p></li>
 </ul>
+<h2 id="クリップボード連携">2. クリップボード連携</h2>
+<ul>
+<li><p><strong>クリップボードへコピー</strong>: シーンを生の JSON
+文字列、または JSON データを埋め 込んだ共有用 URL
+としてコピーします。</p></li>
+<li><p><strong>クリップボードから貼り付け</strong>: コピーした JSON
+文字列または共有用 URL を 読み込みます。</p></li>
+</ul>
+<h2 id="sharing-links">3. 図面の共有と授業用リンク</h2>
+<p>教員や学生は、シラバス・LMS・メールなどで図面リンクをそのまま共有できます。</p>
+<ul>
+<li><p><strong>自己完結型の共有 URL（授業での利用を推奨）</strong>:
+図面を作成した後、<strong>メニュー -&gt; ファイル -&gt; 保存 -&gt; URL
+をコピー</strong>（または<strong>名前を付けて保存 -&gt; URL
+をコピー</strong>）
+を選びます。<code>https://spacetime.gchouse.org/#/scene?json=...</code>
+形式の URL に図面 全体が埋め込まれ、ログインや Google
+ドライブ権限なしで即座に開けます。</p></li>
+<li><p><strong>Google ドライブ経由で共有</strong>:
+<code>.spacetime</code> ファイルを Google ドライブに保存して 共有（例:
+<em>リンクを知っている全員が閲覧可</em>）します。受信者は <a
+href="https://drive.google.com">Google ドライブ</a>
+で右クリックし、<strong>アプリで開く -&gt; Spacetime Drawing
+Tool</strong> を選んでアクセス権を付与してください。</p></li>
+<li><p><strong>組み込みチュートリアル</strong>:
+同時性・時間の遅れ・長さの収縮・双子のパラドックスの
+ガイド付きレッスンは <strong>メニュー -&gt;
+チュートリアル</strong>から利用できます。</p></li>
+</ul>
+<h2 id="アップロード-ダウンロード">4. アップロード / ダウンロード</h2>
+<ul>
+<li><p><strong>アップロード</strong>: <strong>ファイル -&gt; 開く -&gt;
+最近使用 -&gt; ファイルからアップロード</strong>。</p></li>
+<li><p><strong>ダウンロード</strong>: <strong>ファイル -&gt;
+名前を付けて保存 -&gt; 最近使用</strong>。</p></li>
+</ul>
+<h2 id="google-drive-setup">5. Google ドライブと旧ファイル</h2>
+<p>バージョン 6
+はファイル単位の権限（<code>drive.file</code>）を使用します。このバージョンで作成
+したファイル、または <strong>Google ドライブ -&gt; アプリで開く -&gt;
+Spacetime Drawing Tool</strong>
+で開いたファイルのみにアクセスします。</p>
+<h3 id="troubleshooting">認証のトラブルシューティング（6.4 以前）</h3>
+<p>認証に問題がある場合は、<strong>Google ドライブ -&gt; 設定 -&gt;
+アプリを管理</strong>から旧アプリを 切断し、<strong>Spacetime Drawing
+Tool</strong> を再接続してサインインし直してください。アイコンが 2
+つ表示される場合は、紫色の背景に緑の文字のアイコンを選んでください。</p>
+<h3 id="version-5-files">旧ファイル（バージョン 5 以前）</h3>
+<p>バージョン 5
+のファイルは読み込み時に自動変換されます。図が小さく表示される場合は、
+右メニューの <strong>表示 -&gt;
+シーンを合わせる</strong>をクリックしてください。</p>
 </body>
 </html>

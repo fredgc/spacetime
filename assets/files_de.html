@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>files_de</title>
+  <title>Dateiverwaltung</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,19 +24,81 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="dateiverwaltung">Dateiverwaltung</h1>
-<p>Spacetime ermöglicht das Speichern, Laden und Teilen von
-Raumzeit-Diagrammen.</p>
-<h2 id="lokale-und-cloud-dateien">Lokale und Cloud-Dateien</h2>
+<header id="title-block-header">
+<h1 class="title">Dateiverwaltung</h1>
+</header>
+<p>Das linke Seitenmenü (über das Menü-Symbol) bietet Datei- und
+Zwischenablageoptionen:</p>
+<h2 id="dateioptionen">1. Dateioptionen</h2>
 <ul>
-<li><p><strong>Neu</strong>: Erstellt ein neues, leeres
-Diagramm.</p></li>
-<li><p><strong>Öffnen</strong>: Lädt eine gespeicherte Szene aus dem
-lokalen Speicher oder Google Drive.</p></li>
+<li><p><strong>Neu</strong>: Leert die aktuelle Szene für eine leere
+Zeichenfläche.</p></li>
+<li><p><strong>Öffnen</strong>: Lädt eine Zeichnung aus <strong>Zuletzt
+verwendet</strong> (inkl. <strong>Datei hochladen</strong> und
+<strong>Aus Zwischenablage laden</strong>), <strong>Lokale
+Daten</strong> oder <strong>Google Drive</strong>.</p></li>
 <li><p><strong>Speichern / Speichern unter</strong>: Speichert die
-aktuelle Szene mit Titel und Beschreibung.</p></li>
-<li><p><strong>Teilen</strong>: Erzeugt einen Link oder exportiert die
-Diagrammdaten im JSON-Format.</p></li>
+aktuelle Zeichnung lokal, in der Zwischenablage, als Download oder in
+Google Drive.</p></li>
 </ul>
+<h2 id="zwischenablage">2. Zwischenablage</h2>
+<ul>
+<li><p><strong>In Zwischenablage kopieren</strong>: Kopiert die Szene
+als JSON-Text oder als teilbare URL mit eingebetteten
+JSON-Daten.</p></li>
+<li><p><strong>Aus Zwischenablage einfügen</strong>: Lädt eine kopierte
+JSON-Zeichenkette oder eine teilbare URL aus der
+Zwischenablage.</p></li>
+</ul>
+<h2 id="sharing-links">3. Diagramme teilen &amp; Links für den
+Unterricht</h2>
+<p>Lehrkräfte und Lernende können Diagramme direkt in Lehrplänen,
+Lernplattformen (LMS) oder E-Mails teilen, ohne dass etwas installiert
+werden muss:</p>
+<ul>
+<li><p><strong>Eigenständige teilbare URLs (Empfohlen für den
+Unterricht)</strong>: Wählen Sie nach dem Erstellen eines Diagramms
+<strong>Menü -&gt; Datei -&gt; Speichern -&gt; URL kopieren</strong>
+(oder <strong>Speichern unter -&gt; URL kopieren</strong>). Dadurch wird
+ein direkter Link im Format
+<code>https://spacetime.gchouse.org/#/scene?json=...</code> kopiert, der
+das gesamte Diagramm enthält. Empfänger öffnen ihn sofort ohne Anmeldung
+oder Google-Drive-Berechtigung.</p></li>
+<li><p><strong>Über Google Drive teilen</strong>: Speichern Sie eine
+<code>.spacetime</code>-Datei in Google Drive und teilen Sie sie (z. B.
+<em>Jeder mit dem Link darf ansehen</em>). Öffnen Sie die Datei in <a
+href="https://drive.google.com">Google Drive</a> per <strong>Öffnen mit
+-&gt; Spacetime Drawing Tool</strong>, um Lesezugriff zu
+gewähren.</p></li>
+<li><p><strong>Integrierte Tutorials</strong>: Für geführte Lektionen
+(Gleichzeitigkeit, Zeitdilatation, Längenkontraktion,
+Zwillingsparadoxon) nutzen Sie <strong>Menü -&gt;
+Tutorials</strong>.</p></li>
+</ul>
+<h2 id="hochladen-herunterladen">4. Hochladen / Herunterladen</h2>
+<ul>
+<li><p><strong>Hochladen</strong>: Über <strong>Datei -&gt; Öffnen -&gt;
+Zuletzt verwendet -&gt; Datei hochladen</strong>.</p></li>
+<li><p><strong>Herunterladen</strong>: Über <strong>Datei -&gt;
+Speichern unter -&gt; Zuletzt verwendet</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">5. Google Drive &amp; ältere Dateien</h2>
+<p>Version 6 nutzt die eingeschränkte Google-Drive-Berechtigung
+(<code>drive.file</code>). Spacetime hat nur Zugriff auf Dateien, die
+mit dieser Version erstellt oder explizit über <strong>Google Drive
+-&gt; Öffnen mit -&gt; Spacetime Drawing Tool</strong> geöffnet
+wurden.</p>
+<h3 id="troubleshooting">Probleme bei der Autorisierung (vor 6.4)</h3>
+<p>Trennen Sie bei Problemen die alte App in <strong>Google Drive -&gt;
+Einstellungen -&gt; Apps verwalten</strong>, verbinden Sie
+<strong>Spacetime Drawing Tool</strong> erneut und melden Sie sich neu
+an. Bei zwei Einträgen wählen Sie das Symbol mit violettem Hintergrund
+und grünem Text.</p>
+<h3 id="version-5-files">Ältere Dateien laden (Version 5 und
+früher)</h3>
+<p>Dateien aus Version 5 werden beim Laden automatisch in das
+Version-6-Format konvertiert. Falls Objekte zu klein erscheinen, öffnen
+Sie das rechte Menü, wählen Sie <strong>Ansicht</strong> und klicken Sie
+auf <strong>Szene einpassen</strong>.</p>
 </body>
 </html>

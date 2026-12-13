@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>files_fr</title>
+  <title>Gestion des Fichiers</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,18 +24,79 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="gestion-des-fichiers">Gestion des fichiers</h1>
-<p>Spacetime permet d’enregistrer, de charger et de partager des
-diagrammes.</p>
-<h2 id="fichiers-locaux-et-cloud">Fichiers locaux et cloud</h2>
+<header id="title-block-header">
+<h1 class="title">Gestion des Fichiers</h1>
+</header>
+<p>Le tiroir de gauche (accessible via l’icône Menu) propose les options
+de fichiers et de presse-papiers :</p>
+<h2 id="options-de-fichier">1. Options de Fichier</h2>
 <ul>
-<li><p><strong>Nouveau</strong> : Crée un diagramme vierge.</p></li>
-<li><p><strong>Ouvrir</strong> : Ouvre un fichier local ou depuis Google
-Drive.</p></li>
-<li><p><strong>Enregistrer / Enregistrer sous</strong> : Sauvegarde la
-scène avec son titre et sa description.</p></li>
-<li><p><strong>Partager</strong> : Exporte les données au format
-JSON.</p></li>
+<li><p><strong>Nouveau</strong> : Efface la scène actuelle pour repartir
+d’un canevas vide.</p></li>
+<li><p><strong>Ouvrir</strong> : Charge un dessin depuis
+<strong>Récents</strong> (y compris <strong>Importer un fichier</strong>
+et <strong>Charger depuis le presse-papiers</strong>), <strong>Données
+locales</strong> ou <strong>Google Drive</strong>.</p></li>
+<li><p><strong>Enregistrer / Enregistrer sous</strong> : Sauvegarde le
+dessin localement, dans le presse-papiers, par téléchargement ou sur
+Google Drive.</p></li>
 </ul>
+<h2 id="intégration-du-presse-papiers">2. Intégration du
+Presse-papiers</h2>
+<ul>
+<li><p><strong>Copier dans le presse-papiers</strong> : Copie la scène
+en JSON brut ou sous forme d’URL partageable contenant les données JSON
+encodées.</p></li>
+<li><p><strong>Coller depuis le presse-papiers</strong> : Charge une
+chaîne JSON ou une URL partageable depuis le presse-papiers.</p></li>
+</ul>
+<h2 id="sharing-links">3. Partager des Diagrammes &amp; Liens pour la
+Classe</h2>
+<p>Les enseignants et étudiants peuvent partager des diagrammes
+directement dans un syllabus, une plateforme de cours (LMS) ou un e-mail
+sans rien installer :</p>
+<ul>
+<li><p><strong>URL partageables autonomes (Recommandé en
+classe)</strong> : Après avoir créé un diagramme, choisissez
+<strong>Menu -&gt; Fichier -&gt; Enregistrer -&gt; Copier l’URL</strong>
+(ou <strong>Enregistrer sous -&gt; Copier l’URL</strong>). Cela copie un
+lien direct <code>https://spacetime.gchouse.org/#/scene?json=...</code>
+contenant tout le diagramme. Les destinataires l’ouvrent immédiatement
+sans connexion ni autorisation Google Drive.</p></li>
+<li><p><strong>Partage via Google Drive</strong> : Enregistrez un
+fichier <code>.spacetime</code> sur Google Drive et partagez-le (par ex.
+<em>Tous les utilisateurs disposant du lien</em>). Les étudiants doivent
+l’ouvrir dans <a href="https://drive.google.com">Google Drive</a> via
+<strong>Ouvrir avec -&gt; Spacetime Drawing Tool</strong> pour accorder
+l’accès à l’application.</p></li>
+<li><p><strong>Tutoriels intégrés</strong> : Pour des leçons guidées
+(simultanéité, dilatation du temps, contraction des longueurs, paradoxe
+des jumeaux), dirigez les étudiants vers <strong>Menu -&gt;
+Tutoriels</strong>.</p></li>
+</ul>
+<h2 id="importer-télécharger">4. Importer / Télécharger</h2>
+<ul>
+<li><p><strong>Importer</strong> : Via <strong>Fichier -&gt; Ouvrir
+-&gt; Récents -&gt; Importer un fichier</strong>.</p></li>
+<li><p><strong>Télécharger</strong> : Via <strong>Fichier -&gt;
+Enregistrer sous -&gt; Récents</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">5. Google Drive et Anciens Fichiers</h2>
+<p>La version 6 utilise l’autorisation limitée par fichier
+(<code>drive.file</code>). Spacetime n’accède qu’aux fichiers créés par
+cette version ou ouverts explicitement via <strong>Google Drive -&gt;
+Ouvrir avec -&gt; Spacetime Drawing Tool</strong>.</p>
+<h3 id="troubleshooting">Dépannage de l’Autorisation (avant 6.4)</h3>
+<p>En cas de problème, déconnectez l’application dans <strong>Google
+Drive -&gt; Paramètres -&gt; Gérer les applications</strong>,
+reconnectez <strong>Spacetime Drawing Tool</strong> et reconnectez-vous.
+Si deux icônes apparaissent, utilisez celle à fond violet et texte
+vert.</p>
+<h3 id="version-5-files">Anciens Fichiers (Version 5 et
+antérieures)</h3>
+<p>Les fichiers de la version 5 sont convertis automatiquement au
+chargement. Si les objets paraissent trop petits, ouvrez le menu droit,
+sélectionnez <strong>Vue</strong> et cliquez sur <strong>Ajuster la
+scène</strong>.</p>
 </body>
 </html>

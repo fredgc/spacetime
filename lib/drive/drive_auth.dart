@@ -953,23 +953,23 @@ class DriveAuthorizeWidgetState extends State<DriveAuthorizeWidget> {
               if (!_authorized) ...<Widget>[
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 440),
-                  child: Column(
+                  child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Text(
+                      Text(
                         'Google Drive permissions needed:',
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      const SizedBox(height: 8),
-                      const Text(
+                      SizedBox(height: 8),
+                      Text(
                         '• File access (required to open and save drawings): '
                         'On the next screen, check "See, edit, create, and '
                         'delete only the specific Google Drive files you use '
                         'with this app." Spacetime can only access drawings '
                         'you create or open with it—not your other Drive files.',
                       ),
-                      const SizedBox(height: 6),
-                      const Text(
+                      SizedBox(height: 6),
+                      Text(
                         '• Open from Google Drive (optional): '
                         'Check "Connect itself to your Google Drive" to open '
                         '.spacetime files directly via Google Drive\'s '
