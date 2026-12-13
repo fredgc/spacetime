@@ -1,12 +1,12 @@
 {
-    "name": "Spacetime Diagrams",
+    "name": "Spacetime Drawing Tool",
     "short_name": "Spacetime",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#9300ff",
-    "theme_color": "#ff00f4",
-    "description": "A Spacetime Drawing Tool.",
-    "orientation": "portrait-primary",
+    "background_color": "#dcd2e3",
+    "theme_color": "#6750A4",
+    "description": "Interactive spacetime diagram drawing tool for teaching and visualizing special relativity.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

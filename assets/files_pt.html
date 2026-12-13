@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>files_pt</title>
+  <title>Gerenciamento de Arquivos</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,17 +24,75 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="gerenciamento-de-arquivos">Gerenciamento de Arquivos</h1>
-<p>Spacetime permite salvar, abrir e compartilhar seus diagramas.</p>
-<h2 id="arquivos-locais-e-na-nuvem">Arquivos Locais e na Nuvem</h2>
+<header id="title-block-header">
+<h1 class="title">Gerenciamento de Arquivos</h1>
+</header>
+<p>O menu lateral esquerdo (ícone de Menu) oferece opções de arquivo e
+área de transferência:</p>
+<h2 id="opções-de-arquivo">1. Opções de Arquivo</h2>
 <ul>
-<li><p><strong>Novo</strong>: Cria um novo diagrama em branco.</p></li>
-<li><p><strong>Abrir</strong>: Abre arquivos locais ou do Google
+<li><p><strong>Novo</strong>: Limpa a cena atual para começar em uma
+tela em branco.</p></li>
+<li><p><strong>Abrir</strong>: Carrega um desenho de
+<strong>Recentes</strong> (incluindo <strong>Enviar arquivo</strong> e
+<strong>Carregar da área de transferência</strong>), <strong>Dados
+Locais</strong> ou <strong>Google Drive</strong>.</p></li>
+<li><p><strong>Salvar / Salvar como</strong>: Salva o desenho
+localmente, na área de transferência, por download ou no Google
 Drive.</p></li>
-<li><p><strong>Salvar / Salvar como</strong>: Salva a cena com título e
-descrição.</p></li>
-<li><p><strong>Compartilhar</strong>: Exporta a cena em formato
-JSON.</p></li>
 </ul>
+<h2 id="área-de-transferência">2. Área de Transferência</h2>
+<ul>
+<li><p><strong>Copiar para a área de transferência</strong>: Copia a
+cena como texto JSON ou como URL compartilhável com os dados JSON
+codificados.</p></li>
+<li><p><strong>Colar da área de transferência</strong>: Carrega um JSON
+ou URL compartilhável da área de transferência.</p></li>
+</ul>
+<h2 id="sharing-links">3. Compartilhar Diagramas e Links para Sala de
+Aula</h2>
+<p>Professores e alunos podem compartilhar diagramas diretamente em
+planos de ensino, plataformas (LMS) ou e-mails sem instalar nada:</p>
+<ul>
+<li><p><strong>URLs compartilháveis autônomas (Recomendado para sala de
+aula)</strong>: Após montar um diagrama, escolha <strong>Menu -&gt;
+Arquivo -&gt; Salvar -&gt; Copiar URL</strong> (ou <strong>Salvar como
+-&gt; Copiar URL</strong>). Isso copia um link direto no formato
+<code>https://spacetime.gchouse.org/#/scene?json=...</code> com todo o
+diagrama embutido na URL. Qualquer pessoa pode abrir imediatamente sem
+fazer login ou precisar de permissões do Google Drive.</p></li>
+<li><p><strong>Compartilhar via Google Drive</strong>: Salve um arquivo
+<code>.spacetime</code> no Google Drive e compartilhe com os alunos
+(<em>Qualquer pessoa com o link pode ver</em>). Os alunos devem abrir o
+arquivo no <a href="https://drive.google.com">Google Drive</a> com
+<strong>Abrir com -&gt; Spacetime Drawing Tool</strong> para conceder
+permissão de leitura ao aplicativo.</p></li>
+<li><p><strong>Tutoriais integrados</strong>: Para aulas guiadas
+(simultaneidade, dilatação do tempo, contração do comprimento e paradoxo
+dos gêmeos), indique <strong>Menu -&gt; Tutoriais</strong>.</p></li>
+</ul>
+<h2 id="enviar-baixar">4. Enviar / Baixar</h2>
+<ul>
+<li><p><strong>Enviar</strong>: Via <strong>Arquivo -&gt; Abrir -&gt;
+Recentes -&gt; Enviar arquivo</strong>.</p></li>
+<li><p><strong>Baixar</strong>: Via <strong>Arquivo -&gt; Salvar como
+-&gt; Recentes</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">5. Google Drive e Arquivos Antigos</h2>
+<p>A Versão 6 usa a permissão limitada por arquivo
+(<code>drive.file</code>). O Spacetime só acessa arquivos criados nesta
+versão ou abertos explicitamente via <strong>Google Drive -&gt; Abrir
+com -&gt; Spacetime Drawing Tool</strong>.</p>
+<h3 id="troubleshooting">Solução de Problemas de Autorização (antes da
+6.4)</h3>
+<p>Se houver erro de autorização, desconecte o app em <strong>Google
+Drive -&gt; Configurações -&gt; Gerenciar aplicativos</strong>, conecte
+novamente <strong>Spacetime Drawing Tool</strong> e entre de novo. Se
+aparecerem dois ícones, use o de fundo roxo e texto verde.</p>
+<h3 id="version-5-files">Arquivos Antigos (Versão 5 e anteriores)</h3>
+<p>Arquivos da Versão 5 são convertidos automaticamente ao carregar. Se
+os objetos parecerem pequenos, abra o menu direito, escolha
+<strong>Visualizar</strong> e clique em <strong>Ajustar
+cena</strong>.</p>
 </body>
 </html>

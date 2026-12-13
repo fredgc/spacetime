@@ -33,7 +33,29 @@ clipboard options:
 -   **Paste from Clipboard**: Parses a copied JSON string or shareable URL from
     your clipboard and loads the drawing.
 
-## 3. Upload / Download
+## 3. Sharing Diagrams & Classroom Links {#sharing-links}
+
+Teachers and students can share spacetime diagrams directly in syllabi, course
+pages (LMS), or emails without requiring recipients to install anything:
+
+-   **Self-Contained Shareable URLs (Recommended for Classrooms)**: After
+    building a diagram, choose **Menu -> File -> Save -> Copy URL** (or **Save
+    As** -> **Copy URL**). This copies a direct link of the form
+    `https://spacetime.gchouse.org/#/scene?json=...` with the entire diagram
+    embedded in the URL. Anyone who clicks the link opens the diagram
+    immediately without signing in or needing Google Drive permissions.
+
+-   **Sharing via Google Drive**: Save a `.spacetime` drawing to Google Drive
+    and share it with students (e.g., *Anyone with the link can view*).
+    Students should open the shared file in [Google
+    Drive](https://drive.google.com) and select **Open with -> Spacetime
+    Drawing Tool** to grant the app permission to read that file.
+
+-   **Built-In Tutorials**: For guided self-paced lessons (simultaneity, time
+    dilation, length contraction, and the twin paradox), direct students to
+    **Menu -> Tutorials** inside the app.
+
+## 4. Upload / Download
 
 -   **Upload**: Import a JSON file from your computer's filesystem via **File
     -> Open -> Recent -> Upload from file**.
@@ -41,7 +63,7 @@ clipboard options:
 -   **Download**: Export the active scene as a downloadable JSON file via
     **File -> Save As -> Recent**.
 
-## 4. Google Drive Setup and Old Files {#google-drive-setup}
+## 5. Google Drive Setup and Old Files {#google-drive-setup}
 
 To protect your privacy, Version 6 uses Google Drive's limited per-file
 permission (`drive.file`). Spacetime can only access files created by this

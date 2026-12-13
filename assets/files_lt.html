@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>files_lt</title>
+  <title>Failų Valdymas</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,16 +24,73 @@
   <link rel="stylesheet" href="css/doc_style.css" />
 </head>
 <body>
-<h1 id="failų-tvarkymas">Failų tvarkymas</h1>
-<p>„Spacetime“leidžia išsaugoti,įkelti ir bendrinti diagramas.</p>
-<h2 id="vietiniai-ir-debesies-failai">Vietiniai ir debesies failai</h2>
+<header id="title-block-header">
+<h1 class="title">Failų Valdymas</h1>
+</header>
+<p>Kairiajame meniu (Meniu piktograma) pateikiamos failų ir iškarpinės
+parinktys:</p>
+<h2 id="failų-parinktys">1. Failų Parinktys</h2>
 <ul>
-<li><p><strong>Naujas</strong>: sukuria tuščiądiagramą.</p></li>
-<li><p><strong>Atverti</strong>:įkelia išsaugotąscenąišvietinės
-atminties arba„Google Drive“.</p></li>
-<li><p><strong>Išsaugoti</strong>: išsaugo dabartinęsceną.</p></li>
-<li><p><strong>Bendrinti</strong>: eksportuoja duomenis JSON
-formatu.</p></li>
+<li><p><strong>Naujas</strong>: Išvalo dabartinę sceną naujam
+brėžiniui.</p></li>
+<li><p><strong>Atidaryti</strong>: Įkelia brėžinį iš
+<strong>Naujausi</strong> (įskaitant <strong>Įkelti failą</strong> ir
+<strong>Įkelti iš iškarpinės</strong>), <strong>Vietiniai
+duomenys</strong> arba <strong>Google Drive</strong>.</p></li>
+<li><p><strong>Išsaugoti / Išsaugoti kaip</strong>: Išsaugo brėžinį
+vietoje, iškarpinėje, atsisiunčiant arba „Google“ diske.</p></li>
 </ul>
+<h2 id="iškarpinės-integracija">2. Iškarpinės Integracija</h2>
+<ul>
+<li><p><strong>Kopijuoti į iškarpinę</strong>: Nukopijuoja sceną kaip
+JSON tekstą arba kaip bendrinamą URL nuorodą su įterptais JSON
+duomenimis.</p></li>
+<li><p><strong>Įklijuoti iš iškarpinės</strong>: Įkelia nukopijuotą JSON
+tekstą arba bendrinamą URL nuorodą.</p></li>
+</ul>
+<h2 id="sharing-links">3. Diagramų Bendrinimas ir Nuorodos Klasėms</h2>
+<p>Mokytojai ir mokiniai gali dalytis diagramomis kurso programose,
+mokymosi sistemose (LMS) ar el. laiškuose nieko nediegdami:</p>
+<ul>
+<li><p><strong>Savarankiškos URL nuorodos (Rekomenduojama
+klasėms)</strong>: Sukūrę diagramą, pasirinkite <strong>Meniu -&gt;
+Failas -&gt; Išsaugoti -&gt; Kopijuoti URL</strong> (arba
+<strong>Išsaugoti kaip -&gt; Kopijuoti URL</strong>). Nukopijuojama
+tiesioginė nuoroda
+<code>https://spacetime.gchouse.org/#/scene?json=...</code> su visa
+diagrama. Kiekvienas gavėjas ją atidaro iš karto be prisijungimo ar
+„Google Drive“ leidimų.</p></li>
+<li><p><strong>Bendrinimas per „Google Drive“</strong>: Išsaugokite
+<code>.spacetime</code> failą „Google“ diske ir bendrinkite su mokiniais
+(<em>Kiekvienas, turintis nuorodą, gali peržiūrėti</em>). Mokiniai turi
+atidaryti failą <a href="https://drive.google.com">Google Drive</a> per
+<strong>Atidaryti naudojant -&gt; Spacetime Drawing
+Tool</strong>.</p></li>
+<li><p><strong>Integruotos pamokos</strong>: Vadovaujamoms pamokoms
+(vienalaikiškumas, laiko lėtėjimas, ilgio trumpėjimas, dvynių
+paradoksas) nurodykite <strong>Meniu -&gt; Pamokos</strong>.</p></li>
+</ul>
+<h2 id="įkėlimas-atsisiuntimas">4. Įkėlimas / Atsisiuntimas</h2>
+<ul>
+<li><p><strong>Įkelti</strong>: <strong>Failas -&gt; Atidaryti -&gt;
+Naujausi -&gt; Įkelti failą</strong>.</p></li>
+<li><p><strong>Atsisiųsti</strong>: <strong>Failas -&gt; Išsaugoti kaip
+-&gt; Naujausi</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">5. „Google Drive“ ir Seni Failai</h2>
+<p>6 versija naudoja ribotą failo lygio leidimą
+(<code>drive.file</code>). Programa pasiekia tik šia versija sukurtus
+arba per <strong>Google Drive -&gt; Atidaryti naudojant -&gt; Spacetime
+Drawing Tool</strong> atidarytus failus.</p>
+<h3 id="troubleshooting">Autorizavimo Trikčių Šalinimas (iki 6.4)</h3>
+<p>Jei kyla problemų, atjunkite programą <strong>Google Drive -&gt;
+Nustatymai -&gt; Tvarkyti programas</strong>, iš naujo prijunkite
+<strong>Spacetime Drawing Tool</strong> ir prisijunkite. Jei matote dvi
+piktogramas, rinkitės violetinio fono su žaliu tekstu.</p>
+<h3 id="version-5-files">Seni Failai (5 versija ir ankstesnės)</h3>
+<p>5 versijos failai įkeliant konvertuojami automatiškai. Jei objektai
+atrodo per maži, atidarykite dešinįjį meniu, pasirinkite
+<strong>Rodinys</strong> ir spustelėkite <strong>Pritaikyti
+sceną</strong>.</p>
 </body>
 </html>

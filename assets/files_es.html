@@ -33,14 +33,16 @@ ofrece opciones de archivo y portapapeles:</p>
 <ul>
 <li><p><strong>Nuevo</strong>: Borra la escena actual para comenzar a
 dibujar en un lienzo en blanco.</p></li>
-<li><p><strong>Abrir</strong>: Le solicita cargar un dibujo desde:</p>
+<li><p><strong>Abrir</strong>: Le permite cargar un dibujo desde:</p>
 <ul>
-<li><p><strong>Datos Locales</strong>: Elija archivos del almacenamiento
-del dispositivo.</p></li>
+<li><p><strong>Recientes</strong>: Vuelva a abrir dibujos usados
+recientemente, suba un archivo local (<strong>Subir desde
+archivo</strong>) o pegue desde el portapapeles (<strong>Cargar desde el
+portapapeles</strong>).</p></li>
+<li><p><strong>Datos Locales</strong>: Elija archivos guardados en el
+almacenamiento local del dispositivo.</p></li>
 <li><p><strong>Google Drive</strong>: Acceda a dibujos sincronizados
 desde sus archivos de Google Drive.</p></li>
-<li><p><strong>Cargar desde el Portapapeles</strong>: Se puede guardar
-un dibujo como texto y pegarlo en la aplicación de esta manera.</p></li>
 </ul></li>
 <li><p><strong>Guardar</strong>: Guarda el dibujo actual en el
 almacenamiento local, el portapapeles o Google Drive.</p></li>
@@ -53,17 +55,108 @@ Portapapeles</h2>
 <ul>
 <li><p><strong>Copiar al Portapapeles</strong>: Copia la escena
 serializada como una cadena JSON sin procesar o como una URL compartible
-que contiene los datos JSON codificados.</p></li>
+con los datos JSON codificados.</p></li>
 <li><p><strong>Pegar desde el Portapapeles</strong>: Analiza una cadena
 JSON copiada o una URL compartible desde el portapapeles y carga el
 dibujo.</p></li>
 </ul>
-<h2 id="subir-descargar">3. Subir / Descargar</h2>
+<h2 id="sharing-links">3. Compartir Diagramas y Enlaces para el
+Aula</h2>
+<p>Profesores y estudiantes pueden compartir diagramas directamente en
+programas de estudio, plataformas educativas (LMS) o correos
+electrónicos sin que los destinatarios deban instalar nada:</p>
 <ul>
-<li><p><strong>Subir</strong>: Importe un archivo JSON desde el sistema
-de archivos de su dispositivo.</p></li>
-<li><p><strong>Descargar</strong>: Exporte la escena activa como un
-archivo JSON descargable.</p></li>
+<li><p><strong>URLs compartibles autónomas (Recomendado para el
+aula)</strong>: Tras crear un diagrama, elija <strong>Menú -&gt; Archivo
+-&gt; Guardar -&gt; Copiar URL</strong> (o <strong>Guardar como -&gt;
+Copiar URL</strong>). Esto copia un enlace directo con el formato
+<code>https://spacetime.gchouse.org/#/scene?json=...</code> con todo el
+diagrama incluido en la URL. Quien haga clic abrirá el diagrama de
+inmediato sin iniciar sesión ni necesitar permisos de Google
+Drive.</p></li>
+<li><p><strong>Compartir mediante Google Drive</strong>: Guarde un
+dibujo <code>.spacetime</code> en Google Drive y compártalo con los
+estudiantes (por ejemplo, <em>Cualquier persona con el enlace puede
+ver</em>). Los estudiantes deben abrir el archivo en <a
+href="https://drive.google.com">Google Drive</a> y elegir <strong>Abrir
+con -&gt; Spacetime Drawing Tool</strong> para otorgar permiso de
+lectura a la aplicación.</p></li>
+<li><p><strong>Tutoriales integrados</strong>: Para lecciones guiadas a
+ritmo propio (simultaneidad, dilatación del tiempo, contracción de la
+longitud y la paradoja de los gemelos), indique a los estudiantes
+<strong>Menú -&gt; Tutoriales</strong>.</p></li>
 </ul>
+<h2 id="subir-descargar">4. Subir / Descargar</h2>
+<ul>
+<li><p><strong>Subir</strong>: Importe un archivo JSON desde su
+computadora mediante <strong>Archivo -&gt; Abrir -&gt; Recientes -&gt;
+Subir desde archivo</strong>.</p></li>
+<li><p><strong>Descargar</strong>: Exporte la escena activa como archivo
+JSON descargable mediante <strong>Archivo -&gt; Guardar como -&gt;
+Recientes</strong>.</p></li>
+</ul>
+<h2 id="google-drive-setup">5. Configuración de Google Drive y Archivos
+Antiguos</h2>
+<p>Para proteger su privacidad, la Versión 6 utiliza el permiso limitado
+por archivo de Google Drive (<code>drive.file</code>). Spacetime solo
+puede acceder a los archivos creados por esta versión o abiertos
+explícitamente desde Google Drive.</p>
+<h3 id="conexión-dentro-de-spacetime">Conexión dentro de Spacetime</h3>
+<ul>
+<li><p>Abra el <strong>Menú</strong> (icono superior izquierdo), expanda
+<strong>Archivo</strong> y elija <strong>Abrir</strong> o
+<strong>Guardar como</strong>.</p></li>
+<li><p>Cambie a la pestaña <strong>Google Drive</strong>.</p></li>
+<li><p>Inicie sesión con su cuenta de Google y apruebe el acceso. Deje
+marcadas ambas casillas de permiso para que Spacetime pueda acceder a
+sus dibujos y registrar <strong>Abrir con</strong> en Google
+Drive.</p></li>
+</ul>
+<h3 id="instalación-en-google-drive-web">Instalación en Google Drive
+(Web)</h3>
+<ul>
+<li><p>Abra <a href="https://drive.google.com">Google Drive</a> en su
+navegador.</p></li>
+<li><p>Haga clic en el icono de <strong>Configuración</strong>, elija
+<strong>Configuración</strong> y seleccione <strong>Administrar
+aplicaciones</strong>.</p></li>
+<li><p>Confirme que <strong>Spacetime Drawing Tool</strong> esté en la
+lista o haga clic en <strong>Conectar más aplicaciones</strong> e
+instálela desde Google Workspace Marketplace.</p></li>
+</ul>
+<h3 id="troubleshooting">Solución de Problemas de Autorización (Usuarios
+anteriores a 6.4)</h3>
+<p>Si tiene problemas al autorizar Google Drive tras usar una versión
+anterior a la 6.4, desconecte la aplicación en <strong>Google Drive
+-&gt; Configuración -&gt; Administrar aplicaciones</strong>, vuelva a
+instalar <strong>Spacetime Drawing Tool</strong> e inicie sesión de
+nuevo. Si aparecen dos aplicaciones, utilice la del icono con fondo
+morado y texto verde.</p>
+<h3 id="cargar-archivos-antiguos-versión-6.3-y-anteriores">Cargar
+Archivos Antiguos (Versión 6.3 y anteriores)</h3>
+<p>Los archivos guardados en la versión 6.3 o anteriores no aparecerán
+en <strong>Archivo -&gt; Abrir -&gt; Google Drive</strong> hasta otorgar
+acceso a la versión 6.4:</p>
+<ul>
+<li><p><strong>Abrir con desde Google Drive</strong>: Haga clic derecho
+sobre el archivo en <a href="https://drive.google.com">Google Drive</a>
+y elija <strong>Abrir con -&gt; Spacetime Drawing Tool</strong> (icono
+de fondo morado).</p></li>
+<li><p><strong>Subir archivo local</strong>: Descargue el archivo y
+cárguelo mediante <strong>Menú -&gt; Archivo -&gt; Abrir -&gt; Recientes
+-&gt; Subir desde archivo</strong>.</p></li>
+<li><p><strong>Pegar desde el portapapeles</strong>: Copie el JSON del
+dibujo (por ejemplo, desde la <a
+href="https://spacetime.gchouse.org/version5/index.html">Versión 5</a>)
+y elija <strong>Menú -&gt; Archivo -&gt; Abrir -&gt; Cargar desde el
+portapapeles</strong>.</p></li>
+</ul>
+<h3 id="version-5-files">Cargar Archivos Antiguos (Versión 5 y
+anteriores)</h3>
+<p>La Versión 6 es compatible con los dibujos guardados en la Versión 5
+y anteriores y los convierte automáticamente al cargarlos. Si los
+objetos se ven demasiado pequeños o mal centrados, abra el menú derecho,
+elija <strong>Vista</strong> y haga clic en <strong>Ajustar
+escena</strong>.</p>
 </body>
 </html>

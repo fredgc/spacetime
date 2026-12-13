@@ -11,6 +11,8 @@ and planes of simultaneity, such as those presented in Einstein’s book
 
 -   [Launch Spacetime Drawing Tool][app]
 
+-   [File Management & Classroom Sharing Links][files]
+
 -   [Recent Changes][changes]
 
 -   [Privacy Policy][privacy]
@@ -48,6 +50,8 @@ opened from your Google Drive account via Google Sign-In. See our [Privacy
 Policy][privacy] and [Terms of Service][terms] for details.
 
 [app]: https://spacetime.gchouse.org/
+
+[files]: files.html#sharing-links
 
 [changes]: changes.html
 

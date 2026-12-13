@@ -1,13 +1,71 @@
-# 关于 Spacetime (v{{ VERSION }})
+---
+title: 时空图绘制工具 (v{{ VERSION }})
+---
 
-Spacetime是一款直观互动的教育级相对论绘图工具，旨在借助闵可夫斯基时空图直观探索狭义相对论的核心概念。
+**时空图绘制工具（Spacetime Drawing Tool）**是一款用于教学和可视化狭义相对论
+思想实验的交互式应用。
 
-## 核心特性
+它可帮助您构建包含世界线、事件、光锥和同时面的时空图，例如爱因斯坦著作
+《[相对论][book]》中的经典实验。
 
-* **交互式时空图**：自由绘制世界线、光锥、瞬时面与事件点。
+-   [启动时空图绘制工具][app]
 
-* **相对论变换**：利用洛伦兹变换平滑切换不同速度的惯性参考系。
+-   [文件管理与课堂分享链接][files]
 
-* **物理假设对比**：直观对比爱因斯坦相对论、以太假说与发射源理论。
+-   [近期更新][changes]
 
-* **教学互动教程**：涵盖时间膨胀、长度收缩、双生子悖论与超光速因果律。
+-   [隐私政策][privacy]
+
+-   [服务条款][terms]
+
+本应用使用 Dart 和 Flutter 编写，源代码托管于 GitHub：
+[https://github.com/fredgc/spacetime][github]。
+
+## 支持与联系
+
+如需帮助、提问、报告问题或提供反馈：
+
+-   **电子邮件：** [play-store@gchouse.org](mailto:play-store@gchouse.org)
+
+-   **GitHub Issues：** [在 GitHub 提交问题][issues]
+
+旧版 (v5) 使用 JavaScript 编写，您仍可访问[第 5 版绘制工具][v5tool]和
+[第 5 版帮助][version5]。
+
+更多应用请访问 [www.gchouse.org][gchouse]。
+
+## 隐私与数据保留
+
+设置仅保存在您的本地设备（SharedPreferences / LocalStorage），不会向
+`gchouse.org` 服务器发送或存储任何个人数据。
+
+绘图可下载到本地设备，或通过 Google 登录保存至您的 Google 云端硬盘。详情请参阅
+[隐私政策][privacy]与[服务条款][terms]。
+
+[app]: https://spacetime.gchouse.org/
+
+[files]: files.html#sharing-links
+
+[changes]: changes.html
+
+[privacy]: privacy_zh.html
+
+[terms]: terms_zh.html
+
+[book]:
+https://en.wikipedia.org/wiki/Relativity:_The_Special_and_the_General_Theory
+
+[github]:
+https://github.com/fredgc/spacetime
+
+[issues]:
+https://github.com/fredgc/spacetime/issues
+
+[v5tool]:
+https://spacetime.gchouse.org/version5/index.html
+
+[version5]:
+https://spacetime.gchouse.org/version5/lessons/help.html
+
+[gchouse]:
+https://www.gchouse.org
